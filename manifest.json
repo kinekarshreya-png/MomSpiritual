@@ -1,0 +1,15 @@
+{
+  "name": "भक्तीसाथी",
+  "short_name": "भक्तीसाथी",
+  "description": "मंदिरे, आरती, सण-उत्सव आणि रोजचे दर्शन एका ठिकाणी",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8ED",
+  "theme_color": "#FF6B1A",
+  "lang": "mr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

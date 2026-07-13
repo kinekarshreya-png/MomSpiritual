@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#FF6B1A">
+<meta name="description" content="भक्तीसाथी — मंदिरे, आरती, सण-उत्सव आणि रोजचे दर्शन एका ठिकाणी">
+<title>भक्तीसाथी</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===================== डिझाइन टोकन्स ===================== */
+:root{
+  --saffron:#FF6B1A;
+  --saffron-deep:#E8540A;
+  --saffron-light:#FFA85C;
+  --gold:#C9962C;
+  --gold-light:#E8C468;
+  --cream:#FFF8ED;
+  --cream-deep:#FDEFDC;
+  --white:#FFFFFF;
+  --peach:#FFE3C2;
+  --peach-soft:#FFF0DD;
+  --ink:#4A2511;
+  --ink-soft:#8A5A34;
+  --shadow-warm: 0 10px 30px -12px rgba(180,83,9,0.28);
+  --shadow-soft: 0 4px 16px -6px rgba(180,83,9,0.18);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-display: 'Yatra One', 'Tiro Devanagari Marathi', serif;
+  --font-body: 'Noto Sans Devanagari', sans-serif;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:
+    radial-gradient(circle at 8% 0%, var(--peach-soft) 0%, transparent 45%),
+    radial-gradient(circle at 100% 20%, var(--cream-deep) 0%, transparent 40%),
+    var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:96px;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+:focus-visible{outline:3px solid var(--saffron-deep); outline-offset:2px; border-radius:8px;}
+img{max-width:100%; display:block;}
+
+/* ===================== सजावटीचे नमुने ===================== */
+.lotus-divider{
+  height:22px; width:100%;
+  background-repeat:repeat-x;
+  background-size:44px 22px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'><path d='M22 20c-7-3-10-9-10-13 4 2 7 6 10 10 3-4 6-8 10-10 0 4-3 10-10 13z' fill='%23E8C468' opacity='0.55'/></svg>");
+  opacity:0.8;
+}
+
+/* ===================== हेडर ===================== */
+header.app-header{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(135deg, var(--saffron) 0%, var(--saffron-deep) 100%);
+  color:var(--white);
+  padding:16px 18px 14px;
+  border-radius:0 0 28px 28px;
+  box-shadow:var(--shadow-warm);
+  overflow:hidden;
+}
+header.app-header::before{
+  content:"";
+  position:absolute; inset:-30% -10% auto -10%;
+  height:220px;
+  background:
+    conic-gradient(from 0deg, transparent 0 10deg, rgba(255,255,255,0.16) 12deg 16deg, transparent 18deg 40deg);
+  animation:rayspin 40s linear infinite;
+  pointer-events:none;
+}
+@keyframes rayspin{ to{ transform:rotate(360deg);} }
+.header-row{display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; z-index:1;}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand .om{
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,0.18);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; border:1.5px solid rgba(255,255,255,0.5);
+}
+.brand h1{font-family:var(--font-display); font-size:26px; margin:0; font-weight:400; letter-spacing:0.5px;}
+.brand p{margin:2px 0 0; font-size:12.5px; opacity:0.92;}
+.header-actions{display:flex; gap:8px;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%;
+  border:none; background:rgba(255,255,255,0.2);
+  color:var(--white); font-size:19px;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .15s ease, background .15s ease;
+}
+.icon-btn:active{transform:scale(0.9);}
+.icon-btn.has-badge::after{
+  content:""; position:absolute; width:8px; height:8px; border-radius:50%;
+  background:#fff; margin:-30px 0 0 22px;
+}
+.greeting-line{
+  margin-top:12px; position:relative; z-index:1;
+  background:rgba(255,255,255,0.16);
+  border-radius:16px; padding:10px 14px;
+  font-size:14.5px; display:flex; align-items:center; gap:8px;
+}
+
+/* ===================== मुख्य क्षेत्र / व्ह्यूज ===================== */
+main{max-width:760px; margin:0 auto; padding:18px 16px 20px;}
+.view{display:none; animation:fadein .35s ease;}
+.view.active{display:block;}
+@keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+.section-title{
+  font-family:var(--font-display); font-size:22px; font-weight:400;
+  margin:4px 0 14px; color:var(--saffron-deep);
+  display:flex; align-items:center; gap:8px;
+}
+.section-sub{font-size:13.5px; color:var(--ink-soft); margin:-10px 0 16px;}
+
+.back-row{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+.back-btn{
+  width:40px; height:40px; border-radius:50%; border:none;
+  background:var(--white); color:var(--saffron-deep); box-shadow:var(--shadow-soft);
+  font-size:18px; display:flex; align-items:center; justify-content:center;
+}
+
+/* ===================== होम कार्ड ग्रिड ===================== */
+.home-grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:6px;
+}
+@media(min-width:520px){ .home-grid{grid-template-columns:repeat(3,1fr);} }
+.home-card{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:20px 14px;
+  text-align:center;
+  box-shadow:var(--shadow-soft);
+  border:1px solid rgba(201,150,44,0.12);
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.home-card:active{transform:scale(0.96);}
+.home-card .emoji{font-size:34px; line-height:1;
+  filter:drop-shadow(0 4px 6px rgba(180,83,9,0.18));}
+.home-card span{font-size:14.5px; font-weight:600; color:var(--ink);}
+
+/* दैनिक सुविचार पट्टी */
+.quote-strip{
+  margin-top:18px; background:linear-gradient(120deg, var(--gold-light), var(--saffron-light));
+  border-radius:var(--radius-lg); padding:18px 20px; color:#4a2408;
+  box-shadow:var(--shadow-warm); position:relative;
+}
+.quote-strip .qmark{position:absolute; top:6px; left:14px; font-size:40px; opacity:0.25; font-family:var(--font-display);}
+.quote-strip p.qtext{font-size:16px; font-weight:600; margin:6px 0 6px; line-height:1.6;}
+.quote-strip p.qauthor{font-size:12.5px; opacity:0.85; margin:0;}
+
+/* ===================== सामान्य कार्ड शैली (बातम्या/सण/मंदिरे) ===================== */
+.card-list{display:flex; flex-direction:column; gap:16px;}
+.media-block{
+  height:150px; border-radius:18px 18px 0 0; position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, var(--peach), var(--gold-light));
+}
+.media-block .big-emoji{font-size:56px; filter:drop-shadow(0 6px 10px rgba(120,60,10,0.25));}
+.media-block img{width:100%; height:100%; object-fit:cover;}
+.tag-chip{
+  position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.85);
+  color:var(--saffron-deep); font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:20px;
+}
+
+.news-card, .temple-card{
+  background:var(--white); border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:var(--shadow-soft); border:1px solid rgba(201,150,44,0.12);
+}
+.card-body{padding:14px 16px 16px;}
+.card-body h3{font-size:17px; margin:0 0 6px; font-weight:700; line-height:1.4;}
+.card-body p.summary{font-size:14px; color:var(--ink-soft); line-height:1.6; margin:0 0 10px;}
+.card-body p.full-text{font-size:14px; color:var(--ink); line-height:1.7; margin:0 0 10px; display:none;}
+.card-body p.full-text.open{display:block;}
+.date-line{font-size:12px; color:var(--gold); font-weight:600; margin-bottom:6px; display:flex; align-items:center; gap:6px;}
+
+.action-row{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+.pill-btn{
+  border:none; border-radius:30px; padding:9px 14px; font-size:13px; font-weight:600;
+  display:flex; align-items:center; gap:6px; background:var(--peach-soft); color:var(--saffron-deep);
+  transition:transform .12s ease;
+}
+.pill-btn:active{transform:scale(0.94);}
+.pill-btn.primary{background:var(--saffron); color:var(--white);}
+.pill-btn.fav.active{background:#FFD6D6; color:#C0392B;}
+
+/* ===================== सण-उत्सव ===================== */
+.fest-card{
+  background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-soft);
+  padding:16px; display:flex; gap:14px; align-items:flex-start; border:1px solid rgba(201,150,44,0.12);
+}
+.fest-date-box{
+  min-width:64px; background:linear-gradient(160deg, var(--saffron), var(--saffron-deep));
+  color:#fff; border-radius:14px; text-align:center; padding:10px 6px; flex-shrink:0;
+}
+.fest-date-box .d{font-size:20px; font-weight:800; line-height:1;}
+.fest-date-box .m{font-size:11.5px; margin-top:2px;}
+.fest-info h3{margin:0 0 4px; font-size:16.5px;}
+.fest-info .countdown{font-size:12.5px; font-weight:700; color:var(--gold); margin-bottom:6px;}
+.fest-info p{font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin:0 0 4px;}
+
+/* ===================== मंदिरे ===================== */
+.temple-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+@media(min-width:520px){ .temple-grid{grid-template-columns:repeat(3,1fr);} }
+.temple-mini{
+  background:var(--white); border-radius:var(--radius-md); overflow:hidden;
+  box-shadow:var(--shadow-soft); text-align:center; border:1px solid rgba(201,150,44,0.12);
+}
+.temple-mini .media-block{height:88px;}
+.temple-mini .media-block .big-emoji{font-size:38px;}
+.temple-mini .tname{padding:10px 8px; font-size:13.5px; font-weight:700;}
+
+.detail-hero{border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-warm); margin-bottom:16px;}
+.detail-hero .media-block{height:180px; border-radius:0;}
+.detail-hero .media-block .big-emoji{font-size:72px;}
+.detail-hero-body{background:var(--white); padding:16px;}
+.detail-hero-body h2{margin:0 0 4px; font-family:var(--font-display); font-weight:400; font-size:24px; color:var(--saffron-deep);}
+.detail-hero-body .deity{font-size:13.5px; color:var(--ink-soft);}
+
+.info-block{background:var(--white); border-radius:var(--radius-md); padding:16px; margin-bottom:14px; box-shadow:var(--shadow-soft); border:1px solid rgba(201,150,44,0.1);}
+.info-block h4{margin:0 0 8px; font-size:15px; color:var(--saffron-deep); display:flex; align-items:center; gap:6px;}
+.info-block p, .info-block li{font-size:14px; line-height:1.7; color:var(--ink); margin:0;}
+.info-block ul{margin:0; padding-left:20px;}
+
+/* ===================== आजचे दर्शन ===================== */
+.darshan-card{
+  background:linear-gradient(160deg, var(--white), var(--peach-soft));
+  border-radius:var(--radius-lg); padding:24px 18px 20px; text-align:center;
+  box-shadow:var(--shadow-warm); border:1px solid rgba(201,150,44,0.15); position:relative; overflow:hidden;
+}
+.darshan-glow{
+  width:150px; height:150px; border-radius:50%; margin:0 auto 14px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle, var(--gold-light) 0%, var(--saffron-light) 70%, transparent 72%);
+  animation:pulseglow 2.6s ease-in-out infinite;
+}
+.darshan-glow .big-emoji{font-size:72px; z-index:2;}
+@keyframes pulseglow{
+  0%,100%{ box-shadow:0 0 0 0 rgba(255,168,92,0.5);}
+  50%{ box-shadow:0 0 0 18px rgba(255,168,92,0);}
+}
+.darshan-card h2{font-family:var(--font-display); font-weight:400; font-size:24px; margin:6px 0 2px; color:var(--saffron-deep);}
+.darshan-card .dtemple{font-size:13px; color:var(--gold); font-weight:700; margin-bottom:10px;}
+.darshan-card .dinfo{font-size:14.5px; line-height:1.7; color:var(--ink); max-width:520px; margin:0 auto;}
+.darshan-card .greet{margin-top:14px; font-family:var(--font-display); font-size:18px; color:var(--saffron-deep);}
+
+/* ===================== आरती विभाग ===================== */
+.tab-row{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px;}
+.tab-btn{
+  flex-shrink:0; border:none; padding:10px 18px; border-radius:30px; font-size:14px; font-weight:700;
+  background:var(--white); color:var(--ink-soft); box-shadow:var(--shadow-soft);
+}
+.tab-btn.active{background:var(--saffron); color:#fff;}
+.search-box{
+  display:flex; align-items:center; gap:8px; background:var(--white); border-radius:30px;
+  padding:10px 16px; box-shadow:var(--shadow-soft); margin-bottom:16px; border:1px solid rgba(201,150,44,0.15);
+}
+.search-box input{border:none; outline:none; flex:1; font-size:15px; background:transparent; color:var(--ink); font-family:inherit;}
+.aarti-item{background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-soft); margin-bottom:12px; overflow:hidden; border:1px solid rgba(201,150,44,0.12);}
+.aarti-head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; gap:10px;}
+.aarti-head h3{font-size:16px; margin:0; flex:1;}
+.aarti-toggle-icon{transition:transform .2s ease; color:var(--saffron-deep); font-size:16px;}
+.aarti-body{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+.aarti-body-inner{padding:0 16px 16px; font-size:15px; line-height:2; white-space:pre-line; color:var(--ink); font-family:var(--font-body);}
+.aarti-item.open .aarti-body{max-height:900px;}
+.aarti-item.open .aarti-toggle-icon{transform:rotate(180deg);}
+.star-btn{background:none; border:none; font-size:19px; color:var(--gold);}
+
+/* ===================== शोध ओव्हरले ===================== */
+.search-overlay{
+  position:fixed; inset:0; background:rgba(74,37,17,0.35); backdrop-filter:blur(2px);
+  z-index:60; display:none; align-items:flex-start; justify-content:center; padding:60px 16px;
+}
+.search-overlay.active{display:flex;}
+.search-panel{background:var(--cream); width:100%; max-width:600px; border-radius:var(--radius-lg); padding:18px; box-shadow:var(--shadow-warm); max-height:80vh; overflow-y:auto;}
+.search-results{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+.result-item{display:flex; align-items:center; gap:12px; background:var(--white); padding:12px 14px; border-radius:14px; box-shadow:var(--shadow-soft);}
+.result-item .remoji{font-size:22px;}
+.result-item .rtext strong{display:block; font-size:14.5px;}
+.result-item .rtext span{font-size:12px; color:var(--ink-soft);}
+.empty-msg{text-align:center; padding:30px 10px; color:var(--ink-soft); font-size:14.5px;}
+
+/* ===================== बॉटम नेव्हिगेशन ===================== */
+nav.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:var(--white); border-radius:26px 26px 0 0;
+  box-shadow:0 -8px 24px -8px rgba(180,83,9,0.25);
+  display:flex; justify-content:space-around; align-items:center;
+  padding:10px 6px 12px; max-width:760px; margin:0 auto;
+}
+.nav-item{
+  display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none;
+  color:var(--ink-soft); font-size:11px; font-weight:600; padding:6px 10px; border-radius:14px; position:relative;
+}
+.nav-item .nicon{font-size:21px;}
+.nav-item.active{color:var(--saffron-deep);}
+.nav-item.active::before{
+  content:""; position:absolute; top:-10px; width:26px; height:3px; border-radius:3px; background:var(--saffron);
+}
+
+/* ===================== टोस्ट ===================== */
+.toast{
+  position:fixed; bottom:100px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:#fff; padding:11px 20px; border-radius:30px; font-size:13.5px;
+  opacity:0; pointer-events:none; transition:all .25s ease; z-index:80; box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* सेंटीनल / लोडर */
+.sentinel{height:1px;}
+.loader-dots{text-align:center; padding:16px; color:var(--gold); font-size:20px; letter-spacing:6px;}
+.end-msg{text-align:center; padding:18px; color:var(--ink-soft); font-size:13.5px;}
+
+.map-btn{width:100%; justify-content:center; margin-top:6px;}
+.fest-empty, .list-empty{text-align:center; padding:40px 16px; color:var(--ink-soft);}
+.list-empty .big{font-size:40px; display:block; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== हेडर ===================== -->
+<header class="app-header">
+  <div class="header-row">
+    <div class="brand">
+      <div class="om">🕉️</div>
+      <div>
+        <h1>भक्तीसाथी</h1>
+        <p id="todayDateLine">...</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="favHeaderBtn" aria-label="आवडते">❤️</button>
+      <button class="icon-btn" id="searchHeaderBtn" aria-label="शोध">🔍</button>
+    </div>
+  </div>
+  <div class="greeting-line" id="greetingLine">🙏 सुप्रभात! आजचा दिवस मंगलमय जावो.</div>
+</header>
+
+<main>
+
+  <!-- ===================== होम ===================== -->
+  <section class="view active" id="view-home">
+    <div class="home-grid">
+      <button class="home-card" data-nav="news"><span class="emoji">🛕</span><span>आजच्या बातम्या</span></button>
+      <button class="home-card" data-nav="festivals"><span class="emoji">📅</span><span>सण व उत्सव</span></button>
+      <button class="home-card" data-nav="wari"><span class="emoji">🚩</span><span>पंढरपूर वारी</span></button>
+      <button class="home-card" data-nav="temples"><span class="emoji">🙏</span><span>मंदिर माहिती</span></button>
+      <button class="home-card" data-nav="aarti"><span class="emoji">📿</span><span>आरती व मंत्र</span></button>
+      <button class="home-card" data-nav="quote"><span class="emoji">📖</span><span>आजचा सुविचार</span></button>
+      <button class="home-card" data-nav="darshan"><span class="emoji">🌸</span><span>आजचे दर्शन</span></button>
+      <button class="home-card" data-nav="nearby"><span class="emoji">📍</span><span>जवळची मंदिरे</span></button>
+    </div>
+
+    <div class="quote-strip">
+      <span class="qmark">“</span>
+      <p class="qtext" id="homeQuoteText">...</p>
+      <p class="qauthor" id="homeQuoteAuthor">...</p>
+    </div>
+  </section>
+
+  <!-- ===================== बातम्या ===================== -->
+  <section class="view" id="view-news">
+    <h2 class="section-title">🛕 आजच्या बातम्या</h2>
+    <p class="section-sub">पंढरपूर वारी, सण-उत्सव आणि मंदिरांच्या ताज्या घडामोडी</p>
+    <div class="card-list" id="newsList"></div>
+    <div class="sentinel" id="newsSentinel"></div>
+    <div class="loader-dots" id="newsLoader" style="display:none;">🕉️ 🕉️ 🕉️</div>
+    <div class="end-msg" id="newsEnd" style="display:none;">🙏 सर्व बातम्या दाखवल्या</div>
+  </section>
+
+  <!-- ===================== सण व उत्सव ===================== -->
+  <section class="view" id="view-festivals">
+    <h2 class="section-title">📅 सण व उत्सव</h2>
+    <p class="section-sub">पुढे येणारे सण, तारखा व त्यांचे महत्त्व</p>
+    <div class="card-list" id="festList"></div>
+  </section>
+
+  <!-- ===================== पंढरपूर वारी ===================== -->
+  <section class="view" id="view-wari">
+    <h2 class="section-title">🚩 पंढरपूर वारी</h2>
+    <div class="info-block">
+      <h4>🚩 आषाढी एकादशी</h4>
+      <p id="wariCountdown">...</p>
+    </div>
+    <div class="info-block">
+      <h4>🚶‍♂️ पालखी सोहळा</h4>
+      <p>संत ज्ञानेश्वर माऊलींची पालखी आळंदीहून, तर जगद्गुरु संत तुकाराम महाराजांची पालखी देहूहून पंढरपूरच्या दिशेने मार्गस्थ होते. वाटेत हजारो वारकरी अभंग, टाळ-मृदंगाच्या गजरात व भक्तिभावाने सहभागी होतात.</p>
+    </div>
+    <div class="info-block">
+      <h4>📿 वारीचे महत्त्व</h4>
+      <p>वारी ही महाराष्ट्राच्या भक्ती परंपरेचा आत्मा आहे. शेकडो वर्षांपासून वारकरी पायी चालत विठ्ठलाच्या भेटीसाठी पंढरपूरला जातात. "ज्ञानोबा माऊली तुकाराम" हा जयघोष संपूर्ण मार्गभर घुमतो.</p>
+    </div>
+    <div class="info-block">
+      <h4>🗓️ ठळक वेळापत्रक</h4>
+      <ul>
+        <li>माऊलींची पालखी आळंदीहून प्रस्थान</li>
+        <li>तुकाराम महाराजांची पालखी देहूहून प्रस्थान</li>
+        <li>वारकरी पंढरपुरात दाखल</li>
+        <li>आषाढी एकादशी — मुख्य सोहळा</li>
+      </ul>
+      <p style="margin-top:8px; font-size:12.5px; color:var(--ink-soft);">* नेमक्या तारखा दरवर्षी पंचांगानुसार बदलतात.</p>
+    </div>
+  </section>
+
+  <!-- ===================== मंदिरे ===================== -->
+  <section class="view" id="view-temples">
+    <h2 class="section-title">🙏 मंदिर माहिती</h2>
+    <p class="section-sub">महाराष्ट्रातील प्रसिद्ध मंदिरे</p>
+    <div class="temple-grid" id="templeGrid"></div>
+  </section>
+
+  <!-- ===================== मंदिर तपशील ===================== -->
+  <section class="view" id="view-temple-detail">
+    <div class="back-row">
+      <button class="back-btn" data-nav="temples">←</button>
+      <span style="font-weight:700; color:var(--ink-soft); font-size:14px;">मंदिर माहिती</span>
+    </div>
+    <div id="templeDetailContent"></div>
+  </section>
+
+  <!-- ===================== आरती व मंत्र ===================== -->
+  <section class="view" id="view-aarti">
+    <h2 class="section-title">📿 आरती व मंत्र</h2>
+    <div class="search-box">
+      <span>🔎</span>
+      <input type="text" id="aartiSearchInput" placeholder="आरती, मंत्र किंवा भजन शोधा...">
+    </div>
+    <div class="tab-row" id="aartiTabs"></div>
+    <div id="aartiList"></div>
+  </section>
+
+  <!-- ===================== आजचा सुविचार ===================== -->
+  <section class="view" id="view-quote">
+    <h2 class="section-title">📖 आजचा सुविचार</h2>
+    <div class="quote-strip" style="margin-top:0;">
+      <span class="qmark">“</span>
+      <p class="qtext" id="quoteViewText">...</p>
+      <p class="qauthor" id="quoteViewAuthor">...</p>
+    </div>
+    <div class="action-row">
+      <button class="pill-btn primary" id="quoteShareBtn">📤 शेअर करा</button>
+    </div>
+    <h3 class="section-title" style="font-size:18px; margin-top:26px;">🌼 आणखी सुविचार</h3>
+    <div class="card-list" id="moreQuotesList"></div>
+  </section>
+
+  <!-- ===================== आजचे दर्शन ===================== -->
+  <section class="view" id="view-darshan">
+    <h2 class="section-title">🌸 आजचे दर्शन</h2>
+    <div class="darshan-card" id="darshanCard"></div>
+  </section>
+
+  <!-- ===================== जवळची मंदिरे ===================== -->
+  <section class="view" id="view-nearby">
+    <h2 class="section-title">📍 जवळची मंदिरे</h2>
+    <p class="section-sub">तुमच्या स्थानाजवळील मंदिरे शोधण्यासाठी स्थान परवानगी द्या</p>
+    <div class="info-block" style="text-align:center;">
+      <button class="pill-btn primary" id="locateBtn" style="margin:0 auto;">📍 माझे स्थान वापरा</button>
+      <p id="locateStatus" style="margin-top:10px; font-size:13px;"></p>
+    </div>
+    <div class="card-list" id="nearbyList" style="margin-top:16px;"></div>
+  </section>
+
+  <!-- ===================== आवडते ===================== -->
+  <section class="view" id="view-favourites">
+    <h2 class="section-title">❤️ आवडते</h2>
+    <p class="section-sub">तुम्ही जतन केलेल्या बातम्या, मंदिरे व आरती</p>
+    <div class="card-list" id="favList"></div>
+  </section>
+
+</main>
+
+<!-- ===================== शोध ओव्हरले ===================== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-panel">
+    <div class="search-box" style="margin-bottom:0;">
+      <span>🔎</span>
+      <input type="text" id="globalSearchInput" placeholder="मंदिर, सण, आरती किंवा बातमी शोधा...">
+      <button class="icon-btn" style="background:var(--peach); color:var(--saffron-deep); width:34px; height:34px; font-size:15px;" id="closeSearchBtn">✕</button>
+    </div>
+    <div class="search-results" id="globalSearchResults"></div>
+  </div>
+</div>
+
+<!-- ===================== बॉटम नेव्हिगेशन ===================== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home"><span class="nicon">🏠</span>मुख्यपृष्ठ</button>
+  <button class="nav-item" data-nav="news"><span class="nicon">🛕</span>बातम्या</button>
+  <button class="nav-item" data-nav="temples"><span class="nicon">🙏</span>मंदिरे</button>
+  <button class="nav-item" data-nav="aarti"><span class="nicon">📿</span>आरती</button>
+  <button class="nav-item" data-nav="favourites"><span class="nicon">❤️</span>आवडते</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
